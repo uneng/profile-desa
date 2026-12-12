@@ -253,3 +253,263 @@ export const potensiDesa = [
     label: "Produksi/Bulan",
   },
 ];
+
+// lib/data.ts
+
+export interface PerangkatDesa {
+  id: string;
+  nama: string;
+  jabatan: string;
+  nip?: string;
+  foto: string;
+}
+
+export interface KategoriAnggaran {
+  kategori: string;
+  anggaran: number;
+  realisasi: number;
+  warna: string;
+}
+
+export interface APBDTahunan {
+  tahun: number;
+  totalPendapatan: number;
+  totalBelanja: number;
+  pembiayaanNetto: number;
+  pendapatan: KategoriAnggaran[];
+  belanja: KategoriAnggaran[];
+}
+
+export interface ArtikelBerita {
+  id: string;
+  slug: string;
+  judul: string;
+  ringkasan: string;
+  konten: string;
+  kategori: 'Pemerintahan' | 'Pembangunan' | 'Sosial' | 'Pengumuman';
+  tanggal: string;
+  penulis: string;
+  gambar: string;
+}
+
+export interface LayananPublik {
+  id: string;
+  namaLayanan: string;
+  deskripsi: string;
+  estimasiWaktu: string;
+  biaya: string;
+  persyaratan: string[];
+}
+
+// ==========================================
+// 1. INFORMASI UMUM DESA
+// ==========================================
+export const PROFIL_DESA = {
+  nama: 'Desa Sukamaju',
+  kecamatan: 'Kecamatan Maju Jaya',
+  kabupaten: 'Kabupaten Nusantara',
+  provinsi: 'Jawa Barat',
+  kodePos: '40123',
+  email: 'kontak@desasukamaju.desa.id',
+  telepon: '(022) 1234-5678',
+  alamat: 'Jl. Raya Sukamaju No. 01, Kec. Maju Jaya, Kab. Nusantara',
+  visi: 'Terwujudnya Desa Sukamaju yang Mandiri, Transparan, Sejahtera, dan Berbasis Digital pada Tahun 2030.',
+  misi: [
+    'Meningkatkan tata kelola pemerintahan desa yang bersih, transparan, dan akuntabel.',
+    'Mempercepat pembangunan infrastruktur desa yang merata dan berkelanjutan.',
+    'Mendorong pemberdayaan ekonomi masyarakat melalui UMKM dan digitalisasi desa.',
+    'Meningkatkan kualitas pelayanan publik yang cepat, mudah, dan ramah warga.',
+  ],
+  statistik: {
+    luasWilayah: '450 Ha',
+    jumlahPenduduk: 5420,
+    jumlahKK: 1680,
+    jumlahDusun: 4,
+    jumlahRW: 12,
+    jumlahRT: 48,
+  },
+  koordinatMaps: {
+    lat: -6.917464,
+    lng: 107.619123,
+  },
+};
+
+// ==========================================
+// 2. STRUKTUR PEMERINTAHAN DESA
+// ==========================================
+export const PERANGKAT_DESA: PerangkatDesa[] = [
+  {
+    id: '1',
+    nama: 'H. Ahmad Sudrajat, S.IP.',
+    jabatan: 'Kepala Desa',
+    foto: 'https://unsplash.com',
+  },
+  {
+    id: '2',
+    nama: 'Siti Aminah, S.E.',
+    jabatan: 'Sekretaris Desa',
+    nip: '19880512 201503 2 004',
+    foto: 'https://unsplash.com',
+  },
+  {
+    id: '3',
+    nama: 'Budi Santoso, S.Kom.',
+    jabatan: 'Kaur Keuangan',
+    foto: 'https://unsplash.com',
+  },
+  {
+    id: '4',
+    nama: 'Rina Marlina',
+    jabatan: 'Kasi Pelayanan & Kesejahteraan',
+    foto: 'https://unsplash.com',
+  },
+];
+
+// ==========================================
+// 3. DATA APBD MULTI-TAHUN (TRANSPARANSI ANGGARAN)
+// ==========================================
+export const DATA_APBD: APBDTahunan[] = [
+  {
+    tahun: 2026,
+    totalPendapatan: 1850000000,
+    totalBelanja: 1810000000,
+    pembiayaanNetto: 40000000,
+    pendapatan: [
+      { kategori: 'Dana Desa (DD)', anggaran: 1050000000, realisasi: 980000000, warna: '#10b981' },
+      { kategori: 'Alokasi Dana Desa (ADD)', anggaran: 520000000, realisasi: 520000000, warna: '#3b82f6' },
+      { kategori: 'Bagi Hasil Pajak & Retribusi', anggaran: 180000000, realisasi: 165000000, warna: '#f59e0b' },
+      { kategori: 'Pendapatan Asli Desa (PADes)', anggaran: 100000000, realisasi: 92000000, warna: '#8b5cf6' },
+    ],
+    belanja: [
+      { kategori: 'Penyelenggaraan Pemerintahan', anggaran: 580000000, realisasi: 560000000, warna: '#3b82f6' },
+      { kategori: 'Pelaksanaan Pembangunan Desa', anggaran: 750000000, realisasi: 710000000, warna: '#10b981' },
+      { kategori: 'Pembinaan Kemasyarakatan', anggaran: 210000000, realisasi: 195000000, warna: '#f59e0b' },
+      { kategori: 'Pemberdayaan Masyarakat', anggaran: 170000000, realisasi: 160000000, warna: '#8b5cf6' },
+      { kategori: 'Penanggulangan Bencana & Mendesak', anggaran: 100000000, realisasi: 85000000, warna: '#ef4444' },
+    ],
+  },
+  {
+    tahun: 2025,
+    totalPendapatan: 1720000000,
+    totalBelanja: 1695000000,
+    pembiayaanNetto: 25000000,
+    pendapatan: [
+      { kategori: 'Dana Desa (DD)', anggaran: 980000000, realisasi: 980000000, warna: '#10b981' },
+      { kategori: 'Alokasi Dana Desa (ADD)', anggaran: 490000000, realisasi: 490000000, warna: '#3b82f6' },
+      { kategori: 'Bagi Hasil Pajak & Retribusi', anggaran: 160000000, realisasi: 158000000, warna: '#f59e0b' },
+      { kategori: 'Pendapatan Asli Desa (PADes)', anggaran: 90000000, realisasi: 88500000, warna: '#8b5cf6' },
+    ],
+    belanja: [
+      { kategori: 'Penyelenggaraan Pemerintahan', anggaran: 540000000, realisasi: 538000000, warna: '#3b82f6' },
+      { kategori: 'Pelaksanaan Pembangunan Desa', anggaran: 710000000, realisasi: 705000000, warna: '#10b981' },
+      { kategori: 'Pembinaan Kemasyarakatan', anggaran: 195000000, realisasi: 190000000, warna: '#f59e0b' },
+      { kategori: 'Pemberdayaan Masyarakat', anggaran: 150000000, realisasi: 148000000, warna: '#8b5cf6' },
+      { kategori: 'Penanggulangan Bencana & Mendesak', anggaran: 100000000, realisasi: 94000000, warna: '#ef4444' },
+    ],
+  },
+];
+
+// ==========================================
+// 4. LAYANAN PUBLIK & PERSYARATAN SURAT
+// ==========================================
+export const LAYANAN_PUBLIK: LayananPublik[] = [
+  {
+    id: 'sktm',
+    namaLayanan: 'Surat Keterangan Tidak Mampu (SKTM)',
+    deskripsi: 'Dokumen pengantar untuk keperluan keringanan biaya pendidikan, kesehatan, atau bantuan sosial.',
+    estimasiWaktu: '1 Hari Kerja',
+    biaya: 'Gratis (Rp 0)',
+    persyaratan: [
+      'Surat Pengantar RT dan RW setempat',
+      'Fotokopi KTP dan Kartu Keluarga (KK)',
+      'Surat Pernyataan Tidak Mampu bermeterai Rp 10.000',
+    ],
+  },
+  {
+    id: 'sku',
+    namaLayanan: 'Surat Keterangan Usaha (SKU)',
+    deskripsi: 'Keterangan resmi domisili dan keberadaan usaha mikro/kecil warga untuk pengajuan permodalan atau izin.',
+    estimasiWaktu: '1 Hari Kerja',
+    biaya: 'Gratis (Rp 0)',
+    persyaratan: [
+      'Surat Pengantar RT dan RW setempat',
+      'Fotokopi KTP pemohon',
+      'Foto tempat usaha atau bukti kepemilikan usaha',
+    ],
+  },
+  {
+    id: 'domisili',
+    namaLayanan: 'Surat Keterangan Domisili Warga',
+    deskripsi: 'Surat keterangan tempat tinggal sementara maupun tetap bagi warga di wilayah Desa Sukamaju.',
+    estimasiWaktu: '30 Menit',
+    biaya: 'Gratis (Rp 0)',
+    persyaratan: [
+      'Surat Pengantar RT dan RW setempat',
+      'Fotokopi KTP dan Kartu Keluarga (KK)',
+      'Pas foto ukuran 3x4 (2 lembar) bagi pendatang baru',
+    ],
+  },
+];
+
+// ==========================================
+// 5. BERITA & PENGUMUMAN DESA
+// ==========================================
+export const BERITA_DESA: ArtikelBerita[] = [
+  {
+    id: '1',
+    slug: 'musyawarah-perencanaan-pembangunan-desa-2026',
+    judul: 'Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes) Tahun 2026',
+    ringkasan: 'Pemerintah Desa Sukamaju bersama BPD dan tokoh masyarakat menyepakati prioritas pembangunan infrastruktur dan digitalisasi layanan.',
+    konten: 'Pemerintah Desa Sukamaju telah sukses menyelenggarakan Musrenbangdes yang dihadiri oleh perwakilan seluruh dusun, BPD, LPM, serta tokoh pemuda...',
+    kategori: 'Pemerintahan',
+    tanggal: '2026-11-18',
+    penulis: 'Admin Desa',
+    gambar: 'https://unsplash.com',
+  },
+  {
+    id: '2',
+    slug: 'perbaikan-irigasi-pertanian-dusun-mekarsari',
+    judul: 'Pembangunan Saluran Irigasi Tersier Dusun Mekarsari Rampung 100%',
+    ringkasan: 'Proyek padat karya tunai desa berhasil menyelesaikan saluran irigasi sepanjang 450 meter untuk mengairi 65 hektar sawah warga.',
+    konten: 'Melalui alokasi Dana Desa tahap kedua, pembangunan saluran irigasi tersier di Dusun Mekarsari kini telah selesai dan siap dimanfaatkan kelompok tani...',
+    kategori: 'Pembangunan',
+    tanggal: '2026-12-02',
+    penulis: 'Kasi Kesejahteraan',
+    gambar: 'https://unsplash.com',
+  },
+];
+
+// ==========================================
+// 6. HELPER FUNCTIONS (FORMAT & EKSPOR DATA)
+// ==========================================
+export function formatRupiah(angka: number): string {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+  }).format(angka);
+}
+
+export function generateAPBDCSV(apbd: APBDTahunan): string {
+  const rows = [
+    ['Tahun', 'Jenis', 'Kategori', 'Anggaran (IDR)', 'Realisasi (IDR)', 'Persentase (%)'],
+    ...apbd.pendapatan.map((item) => [
+      apbd.tahun,
+      'Pendapatan',
+      `"${item.kategori}"`,
+      item.anggaran,
+      item.realisasi,
+      ((item.realisasi / item.anggaran) * 100).toFixed(2),
+    ]),
+    ...apbd.belanja.map((item) => [
+      apbd.tahun,
+      'Belanja',
+      `"${item.kategori}"`,
+      item.anggaran,
+      item.realisasi,
+      ((item.realisasi / item.anggaran) * 100).toFixed(2),
+    ]),
+  ];
+
+  return rows.map((row) => row.join(',')).join('\n');
+}
